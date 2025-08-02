@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Generator | Neo Vision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="w-full min-h-screen flex items-center justify-center p-4">
+
+    <div class="container mx-auto w-full max-w-4xl">
+        <header class="text-center mb-10">
+            <h1 id="main-title" class="text-5xl md:text-6xl font-extrabold tracking-tight">
+                Neo Vision AI
+            </h1>
+            <p class="text-lg text-purple-200 mt-4 max-w-2xl mx-auto">
+                Craft your imagination. Describe any image, and our AI will bring it to life.
+            </p>
+        </header>
+
+        <main class="neo-container rounded-2xl p-6 md:p-8">
+            <div class="grid md:grid-cols-2 md:gap-8 items-center">
+                <div class="flex flex-col">
+                    <div>
+                        <label for="prompt" class="block text-lg font-semibold text-purple-200 mb-3">Your Creative Prompt</label>
+                        <textarea id="prompt" rows="5" class="neo-input w-full p-4 rounded-lg text-white placeholder-purple-300/70" placeholder="e.g., A majestic lion with a crown of stars, nebula background"></textarea>
+                    </div>
+                    <button id="generate-btn" class="neo-button mt-6 w-full text-white font-bold py-3 px-6 rounded-lg flex items-center justify-center">
+                        <svg id="button-icon" class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.562L16.25 22.5l-.648-1.938a3.375 3.375 0 00-2.672-2.672L11.25 18l1.938-.648a3.375 3.375 0 002.672-2.672L16.25 13l.648 1.938a3.375 3.375 0 002.672 2.672L21.25 18l-1.938.648a3.375 3.375 0 00-2.672 2.672z" />
+                        </svg>
+                        <span id="button-text">Generate Image</span>
+                    </button>
+                </div>
+
+                <div class="flex flex-col mt-8 md:mt-0">
+                    <div id="generated-image-wrapper" class="neo-input h-80 md:h-full flex items-center justify-center p-2 rounded-xl">
+                        <div id="loader" class="loader rounded-full hidden"></div>
+                        <img id="generated-image" src="" alt="Generated AI Image" class="hidden w-full h-full object-contain rounded-lg">
+                        <div id="placeholder" class="text-center text-purple-300/80">
+                            <svg class="w-16 h-16 mx-auto opacity-50" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                            </svg>
+                            <p class="mt-4 text-lg">Your creation will appear here</p>
+                        </div>
+                        <div id="error-message" class="text-center text-red-400 font-medium hidden p-4"></div>
+                    </div>
+                     <div id="download-container" class="mt-4 text-center h-10">
+                        <button id="download-btn" class="neo-button hidden !bg-green-600 hover:!bg-green-500 py-2 px-5">
+                            <svg class="w-5 h-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                            Download Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

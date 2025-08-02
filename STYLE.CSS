@@ -1,0 +1,97 @@
+body {
+    font-family: 'Inter', sans-serif;
+    color: #f0f8ff;
+    background-color: #0a0a1a;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Animated Gradient Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(45deg, #4a00e0, #8e2de2, #ff0080, #ff8c00, #4a00e0);
+    background-size: 400% 400%;
+    animation: gradientBG 20s infinite linear;
+    z-index: -1;
+    opacity: 0.4;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#main-title {
+    text-shadow: 0 0 15px rgba(218, 112, 214, 0.5);
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    background-image: linear-gradient(to right, #d8b4fe, #f472b6);
+}
+
+.neo-container {
+    background: rgba(15, 12, 41, 0.6);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(173, 117, 255, 0.2);
+    box-shadow: 0 0 25px rgba(153, 51, 255, 0.3);
+    transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.neo-container:hover {
+    box-shadow: 0 0 40px rgba(153, 51, 255, 0.5);
+    transform: translateY(-5px);
+}
+
+.neo-input {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(173, 117, 255, 0.3);
+    box-shadow: 0 0 10px rgba(153, 51, 255, 0.2) inset;
+    transition: all 0.3s ease;
+}
+
+.neo-input:focus {
+    outline: none;
+    border-color: rgba(173, 117, 255, 0.8);
+    box-shadow: 0 0 15px rgba(153, 51, 255, 0.5) inset, 0 0 10px rgba(173, 117, 255, 0.5);
+}
+
+.neo-button {
+    background: linear-gradient(135deg, #8A2BE2, #4B0082);
+    border: 1px solid transparent;
+    box-shadow: 0 0 15px rgba(138, 43, 226, 0.6);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.neo-button:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(138, 43, 226, 0.8);
+    background: linear-gradient(135deg, #9932CC, #8A2BE2);
+}
+
+.neo-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.loader {
+    border-width: 5px;
+    border-style: solid;
+    border-radius: 50%;
+    width: 3rem; /* 48px */
+    height: 3rem; /* 48px */
+    border-color: rgba(173, 117, 255, 0.2);
+    border-top-color: #f0f8ff;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
